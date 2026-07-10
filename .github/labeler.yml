@@ -1,0 +1,23 @@
+# Labeler config: matches title prefix → label.
+bug:
+  - 'bug:*'
+  - 'fix:*'
+
+enhancement:
+  - 'feat:*'
+  - 'feature:*'
+
+documentation:
+  - 'docs:*'
+
+test:
+  - 'test:*'
+
+refactor:
+  - 'refactor:*'
+
+chore:
+  - 'chore:*'
+
+security:
+  - 'security:*'

@@ -1,0 +1,78 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model ApiKey {
+  id         String   @id @default(cuid())
+  label      String
+  keyHash    String   @unique
+  createdAt  DateTime @default(now())
+  lastUsedAt DateTime?
+}
+
+model Run {
+  id           String   @id
+  traceId      String?
+  parentRunId  String?
+  rootRunId    String?
+  agentId      String
+  agentName    String?
+  source       String
+  status       String
+  startedAt    DateTime
+  endedAt      DateTime?
+  metadataJson String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  events           Event[]
+  diagnosisReports DiagnosisReport[]
+}
+
+model Event {
+  id               String   @id
+  runId            String
+  parentEventId    String?
+  rootEventId      String?
+  agentId          String
+  eventType        String
+  name             String?
+  status           String
+  stepIndex        Int?
+  timestamp        DateTime
+  reasoningSummary String?
+  payloadJson      String
+  metadataJson     String
+  toolName         String?
+  memoryKey        String?
+  errorCode        String?
+  costUsd          Float?
+  inputTokens      Int?
+  outputTokens     Int?
+  createdAt        DateTime @default(now())
+
+  run Run @relation(fields: [runId], references: [id], onDelete: Cascade)
+
+  @@index([runId, timestamp])
+  @@index([runId, eventType])
+  @@index([parentEventId])
+}
+
+model DiagnosisReport {
+  id           String   @id @default(cuid())
+  runId        String
+  status       String
+  summary      String
+  payloadJson  String
+  providerName String
+  createdAt    DateTime @default(now())
+
+  run Run @relation(fields: [runId], references: [id], onDelete: Cascade)
+
+  @@index([runId, createdAt])
+}

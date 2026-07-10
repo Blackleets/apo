@@ -1,0 +1,57 @@
+{
+  "name": "apo-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "APO — AI Forensics Lab for Autonomous Agents. Cases → Evidence → Causality → Autopsy → Prevention.",
+  "license": "MIT",
+  "packageManager": "pnpm@9.12.3",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/<owner>/apo.git"
+  },
+  "homepage": "https://github.com/<owner>/apo#readme",
+  "bugs": {
+    "url": "https://github.com/<owner>/apo/issues"
+  },
+  "keywords": [
+    "ai",
+    "agents",
+    "forensics",
+    "observability",
+    "monorepo",
+    "fastify",
+    "react",
+    "typescript",
+    "autopsy",
+    "diagnosis"
+  ],
+  "author": "APO Contributors",
+  "scripts": {
+    "install:all": "corepack pnpm install",
+    "build": "corepack pnpm -r run build",
+    "test": "corepack pnpm -r run test",
+    "lint": "corepack pnpm -r run lint",
+    "typecheck": "corepack pnpm -r run typecheck",
+    "db:generate": "cross-env DATABASE_URL=file:./dev.db corepack pnpm --filter @apo/server exec prisma generate --schema prisma/schema.prisma",
+    "db:push": "cross-env DATABASE_URL=file:./dev.db corepack pnpm --filter @apo/server exec prisma db push --schema prisma/schema.prisma",
+    "dev": "concurrently -k -n server,dashboard -c cyan,magenta \"corepack pnpm --filter @apo/server dev\" \"corepack pnpm --filter @apo/dashboard dev\"",
+    "demo:agent": "cross-env APO_BOOTSTRAP_API_KEY=apo-dev-key APO_API_BASE=http://127.0.0.1:4000 corepack pnpm --filter @apo/fake-agent emit",
+    "dev:demo": "concurrently -n stack,fake -c cyan,magenta \"npm run dev\" \"wait-on http://127.0.0.1:4000/health && sleep 2 && npm run demo:agent\"",
+    "dev:local": "npm run install:all && npm run db:generate && npm run db:push && npm run dev:demo"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.30.1",
+    "concurrently": "^9.1.2",
+    "cross-env": "^7.0.3",
+    "eslint": "^9.30.1",
+    "globals": "^15.9.0",
+    "tailwindcss": "^3.4.17",
+    "turbo": "^2.0.14",
+    "typescript": "^5.5.4",
+    "typescript-eslint": "^8.35.1",
+    "wait-on": "^8.0.1"
+  }
+}

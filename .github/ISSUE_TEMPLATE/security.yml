@@ -1,0 +1,29 @@
+name: Security report
+description: Privately report a security issue. Do not use for general bugs.
+labels: ['security']
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Vulnerability description
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Reproduction steps
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Impact
+    validations:
+      required: true
+  - type: input
+    id: contact
+    attributes:
+      label: Contact (optional)
+      description: Email or GH handle so we can follow up privately.
+    validations:
+      required: false

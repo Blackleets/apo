@@ -1,0 +1,53 @@
+name: Bug report
+description: Report something broken in APO.
+labels: ['bug']
+body:
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - '@apo/server (API)'
+        - '@apo/dashboard (UI)'
+        - '@apo/diagnosis-engine (engine)'
+        - '@apo/sdk-js (client)'
+        - '@apo/hermes-adapter'
+        - 'fake-agent / hermes-connector'
+        - 'CI / build / tooling'
+    validations:
+      required: true
+  - type: input
+    id: apo_version
+    attributes:
+      label: APO version
+      placeholder: '0.1.0'
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. ...
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs
+      render: shell
+    validations:
+      required: false

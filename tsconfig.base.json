@@ -1,0 +1,21 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "strict": true,
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+    "skipLibCheck": true,
+    "declaration": true,
+    "sourceMap": true,
+    "baseUrl": ".",
+    "paths": {
+      "@apo/shared": ["packages/shared/src/index.ts"],
+      "@apo/diagnosis-engine": ["packages/diagnosis-engine/src/index.ts"],
+      "@apo/sdk-js": ["packages/sdk-js/src/index.ts"],
+      "@apo/hermes-adapter": ["packages/adapters/hermes/src/index.ts"]
+    }
+  }
+}

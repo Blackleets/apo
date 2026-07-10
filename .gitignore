@@ -1,0 +1,64 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build output
+dist/
+dist-types/
+build/
+*.tsbuildinfo
+.next/
+.turbo/
+.turbo-cache/
+
+# Vite
+.vite/
+.vite-cache/
+
+# Coverage
+coverage/
+*.lcov
+
+# Environment (keep .env.example tracked)
+.env
+.env.*
+!.env.example
+
+# Prisma local DB
+packages/server/prisma/dev.db
+packages/server/prisma/dev.db-journal
+packages/server/prisma/*.db
+packages/server/prisma/*.db-journal
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+.npm/
+.eslintcache
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# OS
+.Trash-*
+.directory
+
+# Hermes
+.hermes/
+
+# Local previews / screenshots
+preview-*.png
+screenshots/
+
+# Temporary / scratch
+tmp/
+temp/
+*.tmp
+*.bak

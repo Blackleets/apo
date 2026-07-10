@@ -1,0 +1,20 @@
+name: "Auto-approve Dependabot"
+# Auto-approve Dependabot PRs to unblock security patches.
+on:
+  pull_request:
+    if: github.actor == 'dependabot[bot]'
+permissions:
+  pull-requests: write
+jobs:
+  approve:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            github.pulls.createReview({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              pull_number: context.payload.pull_request.number,
+              event: 'APPROVE'
+            });

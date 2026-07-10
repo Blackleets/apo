@@ -1,0 +1,4 @@
+# CODEOWNERS — default reviewer assignments.
+# Adjust the @owner handle to your GitHub user or team.
+
+*       @apo/maintainers
