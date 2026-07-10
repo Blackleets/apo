@@ -21,8 +21,8 @@ importers:
         specifier: ^9.30.1
         version: 9.39.4(jiti@1.21.7)
       globals:
-        specifier: ^15.9.0
-        version: 15.15.0
+        specifier: ^17.7.0
+        version: 17.7.0
       tailwindcss:
         specifier: ^3.4.17
         version: 3.4.19(tsx@4.23.0)
@@ -1748,8 +1748,8 @@ packages:
     resolution: {integrity: sha512-oahGvuMGQlPw/ivIYBjVSrWAfWLBeku5tpPE2fOPLi+WHffIWbuh2tCjhyQhTBPMf5E9jDEH4FOmTYgYwbKwtQ==}
     engines: {node: '>=18'}
 
-  globals@15.15.0:
-    resolution: {integrity: sha512-7ACyT3wmyp3I61S4fG682L0VA2RGD9otkqGJIwNUMF1SWUombIIk+af1unuDYgMm082aHYwD+mzJvv9Iu8dsgg==}
+  globals@17.7.0:
+    resolution: {integrity: sha512-Czmyns5dUsq4seFBR/Kdydhmo8y9kC79hiSkPn0YcGtNnYWnrgt0vjrSjx9tspoDGWm2CMarffRuLjM4xUz8xg==}
     engines: {node: '>=18'}
 
   gopd@1.2.0:
@@ -4176,7 +4176,7 @@ snapshots:
 
   globals@14.0.0: {}
 
-  globals@15.15.0: {}
+  globals@17.7.0: {}
 
   gopd@1.2.0: {}
 
