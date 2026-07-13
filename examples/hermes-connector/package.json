@@ -10,6 +10,6 @@
     "@apo/sdk-js": "workspace:*",
     "@apo/hermes-adapter": "workspace:*",
     "@apo/shared": "workspace:*",
-    "tsx": "^4.19.2"
+    "tsx": "^4.23.1"
   }
 }
