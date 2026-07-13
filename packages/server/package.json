@@ -15,15 +15,15 @@
   "dependencies": {
     "@apo/diagnosis-engine": "workspace:*",
     "@apo/shared": "workspace:*",
-    "@fastify/cors": "^8.5.0",
-    "@prisma/client": "^5.19.1",
-    "dotenv": "^16.4.5",
-    "fastify": "^4.28.1",
-    "zod": "^3.23.8"
+    "@fastify/cors": "^11.3.0",
+    "@prisma/client": "^7.8.0",
+    "dotenv": "^17.4.2",
+    "fastify": "^5.10.0",
+    "zod": "^4.4.3"
   },
   "devDependencies": {
     "prisma": "^5.19.1",
-    "tsx": "^4.16.5",
+    "tsx": "^4.23.1",
     "vitest": "^2.0.5"
   }
 }
